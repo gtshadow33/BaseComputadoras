@@ -39,25 +39,25 @@ public partial class MainWindow : Window
         ResultadosBox.ItemsSource = new List<string>();
 
         string accion = (AccionBox.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "";
+if (!int.TryParse(IdBox.Text, out int id))
+{
+    return; // Si falla la conversión de IdBox.Text, se sale del método
+}
 
-        int.TryParse(IdBox.Text, out int id);
-        int.TryParse(RamBox.Text, out int ram);
-        int.TryParse(DiscoBox.Text, out int disco);
+if (!int.TryParse(RamBox.Text, out int ram))
+{
+    return; // Si falla la conversión de RamBox.Text, se sale del método
+}
 
-    if (string.IsNullOrEmpty(IdBox.Text) || string.IsNullOrEmpty(RamBox.Text) || string.IsNullOrEmpty(DiscoBox.Text))
-    {
-        // Mostrar un mensaje de error si algún campo está vacío
-       
-        return;  // No ejecutar la acción si falta algún valor
-    }
+if (!int.TryParse(DiscoBox.Text, out int disco))
+{
+    return; // Si falla la conversión de DiscoBox.Text, se sale del método
+}
 
-    // Validar que los valores parseados no sean cero (lo que indica que la conversión falló)
-    if (id == 0 || ram == 0 || disco == 0)
-    {
-        // Mostrar un mensaje de error si la conversión falla
-       
-        return;  // No ejecutar la acción si algún valor es inválido
-    }
+
+
+
+
 
         bool funciona = FuncionaBox.Text?.Trim().ToLower() switch
         {
