@@ -39,22 +39,28 @@ public partial class MainWindow : Window
         ResultadosBox.ItemsSource = new List<string>();
 
         string accion = (AccionBox.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "";
-if (!int.TryParse(IdBox.Text, out int id))
-{
-    return; // Si falla la conversión de IdBox.Text, se sale del método
-}
+ // Verificación y manejo de campos numéricos
+    if (!int.TryParse(IdBox.Text, out int id) && !string.IsNullOrWhiteSpace(IdBox.Text))
+    {
+        return; // Si la conversión de IdBox.Text falla y no es vacío, salimos del método
+    }
 
-if (!int.TryParse(RamBox.Text, out int ram))
-{
-    return; // Si falla la conversión de RamBox.Text, se sale del método
-}
+    // Si no hay valor, establecemos un valor por defecto (por ejemplo, -1 para indicar valor no válido)
+    id = string.IsNullOrWhiteSpace(IdBox.Text) ? -1 : id;
 
-if (!int.TryParse(DiscoBox.Text, out int disco))
-{
-    return; // Si falla la conversión de DiscoBox.Text, se sale del método
-}
+    if (!int.TryParse(RamBox.Text, out int ram) && !string.IsNullOrWhiteSpace(RamBox.Text))
+    {
+        return; // Si la conversión de RamBox.Text falla y no es vacío, salimos del método
+    }
 
+    ram = string.IsNullOrWhiteSpace(RamBox.Text) ? 0 : ram; // Valor predeterminado 0 si está vacío
 
+    if (!int.TryParse(DiscoBox.Text, out int disco) && !string.IsNullOrWhiteSpace(DiscoBox.Text))
+    {
+        return; // Si la conversión de DiscoBox.Text falla y no es vacío, salimos del método
+    }
+
+    disco = string.IsNullOrWhiteSpace(DiscoBox.Text) ? 0 : disco;
 
 
 
