@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "dgSpecHash": "dvGeq4xHemA=",
+  "dgSpecHash": "vOTJoxFA2L4=",
   "success": true,
   "projectFilePath": "/home/gts/BaseComputadoras/BaseComputadoras.csproj",
   "expectedPackageFiles": [
@@ -45,7 +45,10 @@
     "/home/gts/.nuget/packages/system.security.permissions/8.0.0/system.security.permissions.8.0.0.nupkg.sha512",
     "/home/gts/.nuget/packages/system.windows.extensions/8.0.0/system.windows.extensions.8.0.0.nupkg.sha512",
     "/home/gts/.nuget/packages/tmds.dbus.protocol/0.21.2/tmds.dbus.protocol.0.21.2.nupkg.sha512",
-    "/home/gts/.nuget/packages/zstdsharp.port/0.8.6/zstdsharp.port.0.8.6.nupkg.sha512"
+    "/home/gts/.nuget/packages/zstdsharp.port/0.8.6/zstdsharp.port.0.8.6.nupkg.sha512",
+    "/home/gts/.nuget/packages/microsoft.netcore.app.runtime.win-x64/8.0.22/microsoft.netcore.app.runtime.win-x64.8.0.22.nupkg.sha512",
+    "/home/gts/.nuget/packages/microsoft.aspnetcore.app.runtime.win-x64/8.0.22/microsoft.aspnetcore.app.runtime.win-x64.8.0.22.nupkg.sha512",
+    "/home/gts/.nuget/packages/microsoft.netcore.app.host.win-x64/8.0.22/microsoft.netcore.app.host.win-x64.8.0.22.nupkg.sha512"
   ],
   "logs": []
 }
