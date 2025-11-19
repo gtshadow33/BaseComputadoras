@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "/home/gts/BaseComputadoras/BaseComputadoras.csproj": {}
+    "/home/gts/c#/BaseComputadoras/BaseComputadoras.csproj": {}
   },
   "projects": {
-    "/home/gts/BaseComputadoras/BaseComputadoras.csproj": {
+    "/home/gts/c#/BaseComputadoras/BaseComputadoras.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/home/gts/BaseComputadoras/BaseComputadoras.csproj",
+        "projectUniqueName": "/home/gts/c#/BaseComputadoras/BaseComputadoras.csproj",
         "projectName": "BaseComputadoras",
-        "projectPath": "/home/gts/BaseComputadoras/BaseComputadoras.csproj",
+        "projectPath": "/home/gts/c#/BaseComputadoras/BaseComputadoras.csproj",
         "packagesPath": "/home/gts/.nuget/packages/",
-        "outputPath": "/home/gts/BaseComputadoras/obj/",
+        "outputPath": "/home/gts/c#/BaseComputadoras/obj/",
         "projectStyle": "PackageReference",
         "configFilePaths": [
           "/home/gts/.nuget/NuGet/NuGet.Config"
@@ -20,6 +20,7 @@
           "net8.0"
         ],
         "sources": {
+          "/usr/lib64/dotnet/library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -37,7 +38,8 @@
           "enableAudit": "true",
           "auditLevel": "low",
           "auditMode": "direct"
-        }
+        },
+        "SdkAnalysisLevel": "10.0.100"
       },
       "frameworks": {
         "net8.0": {
@@ -87,16 +89,24 @@
           "warn": true,
           "downloadDependencies": [
             {
+              "name": "Microsoft.AspNetCore.App.Ref",
+              "version": "[8.0.20, 8.0.20]"
+            },
+            {
               "name": "Microsoft.AspNetCore.App.Runtime.win-x64",
-              "version": "[8.0.22, 8.0.22]"
+              "version": "[8.0.20, 8.0.20]"
             },
             {
               "name": "Microsoft.NETCore.App.Host.win-x64",
-              "version": "[8.0.22, 8.0.22]"
+              "version": "[8.0.20, 8.0.20]"
+            },
+            {
+              "name": "Microsoft.NETCore.App.Ref",
+              "version": "[8.0.20, 8.0.20]"
             },
             {
               "name": "Microsoft.NETCore.App.Runtime.win-x64",
-              "version": "[8.0.22, 8.0.22]"
+              "version": "[8.0.20, 8.0.20]"
             }
           ],
           "frameworkReferences": {
@@ -104,7 +114,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/usr/share/dotnet/sdk/8.0.416/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/usr/lib64/dotnet/sdk/10.0.100-rc.1.25451.107/PortableRuntimeIdentifierGraph.json"
         }
       },
       "runtimes": {

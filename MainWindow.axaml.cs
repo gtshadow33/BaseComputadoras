@@ -3,14 +3,13 @@ using Avalonia.Interactivity;
 using MySql.Data.MySqlClient;
 using System;
 using System.Collections.Generic;
-
+using System.Threading.Tasks;
 
 namespace BaseComputadoras;
 
 public partial class MainWindow : Window
 {
     string connStr = "server=127.0.0.1;port=3306;user=root;password=1234;database=computadoras";
-
 
     public MainWindow()
     {
@@ -31,45 +30,90 @@ public partial class MainWindow : Window
         RamBox.IsVisible = accion is "Agregar" or "Buscar por RAM" or "Actualizar";
         DiscoBox.IsVisible = accion is "Agregar" or "Buscar por Disco" or "Actualizar";
         FuncionaBox.IsVisible = accion is "Agregar" or "Buscar por Funciona" or "Actualizar";
-
     }
 
-    private void EjecutarAccion(object? sender, RoutedEventArgs e)
+    private async void EjecutarAccion(object? sender, RoutedEventArgs e)
     {
         ResultadosBox.ItemsSource = new List<string>();
-
         string accion = (AccionBox.SelectedItem as ComboBoxItem)?.Content?.ToString() ?? "";
- // Verificación y manejo de campos numéricos
-    if (!int.TryParse(IdBox.Text, out int id) && !string.IsNullOrWhiteSpace(IdBox.Text))
-    {
-        return; // Si la conversión de IdBox.Text falla y no es vacío, salimos del método
-    }
 
-    // Si no hay valor, establecemos un valor por defecto (por ejemplo, -1 para indicar valor no válido)
-    id = string.IsNullOrWhiteSpace(IdBox.Text) ? -1 : id;
-
-    if (!int.TryParse(RamBox.Text, out int ram) && !string.IsNullOrWhiteSpace(RamBox.Text))
-    {
-        return; // Si la conversión de RamBox.Text falla y no es vacío, salimos del método
-    }
-
-    ram = string.IsNullOrWhiteSpace(RamBox.Text) ? 0 : ram; // Valor predeterminado 0 si está vacío
-
-    if (!int.TryParse(DiscoBox.Text, out int disco) && !string.IsNullOrWhiteSpace(DiscoBox.Text))
-    {
-        return; // Si la conversión de DiscoBox.Text falla y no es vacío, salimos del método
-    }
-
-    disco = string.IsNullOrWhiteSpace(DiscoBox.Text) ? 0 : disco;
-
-
-
+        int.TryParse(IdBox.Text, out int id);
+        int.TryParse(RamBox.Text, out int ram);
+        int.TryParse(DiscoBox.Text, out int disco);
 
         bool funciona = FuncionaBox.Text?.Trim().ToLower() switch
         {
             "true" or "1" or "si" or "sí" => true,
+            "false" or "0" or "no" => false,
             _ => false
         };
+
+
+
+        if (accion == "Agregar" || accion == "Actualizar")
+        {
+            if (string.IsNullOrWhiteSpace(NombreBox.Text))
+            {
+                await Mensaje("El nombre es obligatorio.");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(RamBox.Text))
+            {
+                await Mensaje("La RAM es obligatoria.");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(DiscoBox.Text))
+            {
+                await Mensaje("El disco es obligatorio.");
+                return;
+            }
+
+            if (string.IsNullOrWhiteSpace(FuncionaBox.Text))
+            {
+                await Mensaje("Debe especificar si funciona.");
+                return;
+            }
+        }
+
+        if (accion == "Actualizar" || accion == "Buscar por ID")
+        {
+            if (string.IsNullOrWhiteSpace(IdBox.Text))
+            {
+                await Mensaje("El ID es obligatorio.");
+                return;
+            }
+        }
+
+        if (accion == "Buscar por Nombre")
+        {
+            if (string.IsNullOrWhiteSpace(NombreBox.Text))
+            {
+                await Mensaje("Debe ingresar un nombre para buscar.");
+                return;
+            }
+        }
+
+        if (accion == "Buscar por RAM")
+        {
+            if (string.IsNullOrWhiteSpace(RamBox.Text))
+            {
+                await Mensaje("Debe ingresar una cantidad de RAM.");
+                return;
+            }
+        }
+
+        if (accion == "Buscar por Disco")
+        {
+            if (string.IsNullOrWhiteSpace(DiscoBox.Text))
+            {
+                await Mensaje("Debe ingresar un tamaño de disco.");
+                return;
+            }
+        }
+
+        // ------------------------------
 
         using var con = new MySqlConnection(connStr);
         con.Open();
@@ -77,9 +121,6 @@ public partial class MainWindow : Window
         switch (accion)
         {
             case "Agregar":
-                if (string.IsNullOrWhiteSpace(NombreBox.Text))
-                    return;
-
                 var add = new MySqlCommand(
                     "INSERT INTO computadoras (nombre, ram, disco, funciona) VALUES (@n,@r,@d,@f)", con);
 
@@ -112,8 +153,7 @@ public partial class MainWindow : Window
 
             case "Actualizar":
                 var upd = new MySqlCommand(
-                    "UPDATE computadoras SET nombre=@n, ram=@r, disco=@d, funciona=@f WHERE id=@id",
-                    con);
+                    "UPDATE computadoras SET nombre=@n, ram=@r, disco=@d, funciona=@f WHERE id=@id", con);
 
                 upd.Parameters.AddWithValue("@n", NombreBox.Text);
                 upd.Parameters.AddWithValue("@r", ram);
@@ -123,6 +163,27 @@ public partial class MainWindow : Window
                 upd.ExecuteNonQuery();
                 break;
         }
+    }
+
+    // ------------------------------
+    // MÉTODOS AUXILIARES
+    // ------------------------------
+
+    async Task Mensaje(string texto)
+    {
+        var ventana = new Window
+        {
+            Width = 300,
+            Height = 150,
+            Content = new TextBlock
+            {
+                Text = texto,
+                HorizontalAlignment = Avalonia.Layout.HorizontalAlignment.Center,
+                VerticalAlignment = Avalonia.Layout.VerticalAlignment.Center
+            }
+        };
+
+        await ventana.ShowDialog(this);
     }
 
     void Buscar(MySqlConnection con, string campo, object valor)

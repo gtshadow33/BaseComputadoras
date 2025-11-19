@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("BaseComputadoras")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+83a375c4dbc3c0142a2e8dc15b1d6a539ee950df")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+11ae8b23e5ff7de95dfb06854126c4029ac7f1f4")]
 [assembly: System.Reflection.AssemblyProductAttribute("BaseComputadoras")]
 [assembly: System.Reflection.AssemblyTitleAttribute("BaseComputadoras")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
